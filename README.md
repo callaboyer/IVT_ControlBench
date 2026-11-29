@@ -41,3 +41,16 @@ Due to runtime requirements for multi-episode ODE integration and policy trainin
    ```bash
    git clone git@github.com:callaboyer/IVT_ControlBench.git
    cd IVT_ControlBench
+2. Create and activate a virtual environment (or Conda environment):
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+3. Install the package and required dependencies:
+   ```bash
+   pip install -e ".[dev]"
+4. Verify mass-balance and solver stability with the test suite:
+   ```bash
+   pytest tests/
+5. Execute the standardized evaluation benchmark across baseline controllers:
+   ```bash
+   python scripts/run_benchmark.py --controllers batch pid mpc ppo --n-episodes 50
