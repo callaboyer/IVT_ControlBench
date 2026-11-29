@@ -12,9 +12,9 @@ The control and simulation pipeline is structured sequentially:
 
 1. **Mechanistic Kinetic Core** ($`\dfrac{d\mathbf{x}}{dt}`$): Established the foundational mass-balance ODE system modeling T7 RNA polymerase initiation and elongation, nucleotide triphosphate (ATP, UTP, CTP, GTP) consumption, free Mg²⁺ chelation, inorganic pyrophosphate (PPi) accumulation, and pyrophosphatase degradation:
 
-  $$$
+  $$
 \frac{d\mathbf{x}}{dt} = \mathbf{S} \cdot \mathbf{v}(\mathbf{x}, \mathbf{u}; \boldsymbol{\theta}) + \frac{F_{\text{in}}(t)}{V(t)}\left(\mathbf{x}_{\text{feed}} - \mathbf{x}\right)
-  $$$
+  $$
 
 2. **Stoichiometric Cofactor & Impurity Coupling:** Modeled the nonlinear sensitivity of transcription velocity to free Mg²⁺ availability alongside double-stranded RNA (dsRNA) byproduct formation and Mg₂PPi precipitation thresholds.
 3. **PAT Sensor & Partial Observability Layer** ($\mathcal{O}$)**:** Accounted for real-world bioprocess monitoring constraints by introducing simulated online spectroscopy (Raman, UV-Vis), pH, and volume measurements with configurable Gaussian noise, sampling delays, and latent unmeasured states (POMDP formulation).
